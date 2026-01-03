@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Fun Quiz - KidLearn</title>
+    <style>
+      /* Added complete CSS styling for the quiz */
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Comic Sans MS", cursive, sans-serif;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        min-height: 100vh;
+        color: #333;
+      }
+
+      .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 20px;
+      }
+      /* Navigation Styles */
+
+      .navbar {
+        background: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(10px);
+        padding: 1rem 0;
+        box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+        position: sticky;
+        top: 0;
+        z-index: 100;
+      }
+
+      .nav-container {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 20px;
+      }
+
+      .nav-logo {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 1.5rem;
+        font-weight: bold;
+        color: #667eea;
+      }
+
+      .logo-icon {
+        font-size: 2rem;
+      }
+
+      .nav-menu {
+        display: flex;
+        list-style: none;
+        gap: 2rem;
+      }
+
+      .nav-link {
+        text-decoration: none;
+        color: #333;
+        font-weight: 500;
+        transition: color 0.3s;
+      }
+
+      .nav-link:hover {
+        color: #667eea;
+      }
+
+      .hamburger {
+        display: none;
+        flex-direction: column;
+        cursor: pointer;
+      }
+
+      .bar {
+        width: 25px;
+        height: 3px;
+        background: #333;
+        margin: 3px 0;
+        transition: 0.3s;
+      }
+      /* Header Styles */
+
+      .module-detail-header {
+        background: rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(10px);
+        padding: 3rem 0;
+        text-align: center;
+        color: white;
+      }
+
+      .back-button {
+        margin-bottom: 1rem;
+      }
+
+      .btn {
+        padding: 12px 24px;
+        border: none;
+        border-radius: 25px;
+        font-size: 1rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s;
+        text-decoration: none;
+        display: inline-block;
+      }
+
+      .btn-back {
+        background: rgba(255, 255, 255, 0.2);
+        color: white;
+        border: 2px solid rgba(255, 255, 255, 0.3);
+      }
+
+      .btn-back:hover {
+        background: rgba(255, 255, 255, 0.3);
+        transform: translateY(-2px);
+      }
+
+      .module-detail-header h1 {
+        font-size: 3rem;
+        margin-bottom: 1rem;
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+      }
+
+      .module-detail-header p {
+        font-size: 1.2rem;
+        opacity: 0.9;
+      }
+      /* Quiz Styles */
+
+      .activity-section {
+        padding: 4rem 0;
+      }
+
+      .quiz-container {
+        background: white;
+        border-radius: 20px;
+        padding: 2rem;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+        max-width: 800px;
+        margin: 0 auto;
+      }
+
+      .quiz-header {
+        text-align: center;
+        margin-bottom: 2rem;
+      }
+
+      .quiz-header h2 {
+        color: #667eea;
+        font-size: 2rem;
+        margin-bottom: 1rem;
+      }
+
+      .quiz-progress {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        justify-content: center;
+      }
+
+      .progress-bar {
+        width: 300px;
+        height: 10px;
+        background: #e0e0e0;
+        border-radius: 5px;
+        overflow: hidden;
+      }
+
+      .progress-fill {
+        height: 100%;
+        background: linear-gradient(90deg, #667eea, #764ba2);
+        width: 0%;
+        transition: width 0.5s ease;
+      }
+
+      .progress-text {
+        font-weight: 600;
+        color: #667eea;
+      }
+      /* Question Styles */
+
+      .quiz-question-container {
+        margin: 2rem 0;
+        min-height: 300px;
+      }
+
+      .question-display {
+        text-align: center;
+        margin-bottom: 2rem;
+      }
+
+      .question-display h3 {
+        font-size: 1.8rem;
+        color: #333;
+        margin-bottom: 1rem;
+      }
+
+      .question-image {
+        width: 150px;
+        height: 150px;
+        margin: 1rem auto;
+        display: block;
+        border-radius: 15px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+      }
+
+      .answer-options {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 1rem;
+        margin-top: 2rem;
+      }
+
+      .answer-option {
+        background: #f8f9fa;
+        border: 3px solid transparent;
+        border-radius: 15px;
+        padding: 1.5rem;
+        text-align: center;
+        cursor: pointer;
+        transition: all 0.3s;
+        font-size: 1.1rem;
+        font-weight: 600;
+      }
+
+      .answer-option:hover {
+        background: #e9ecef;
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+      }
+
+      .answer-option.selected {
+        border-color: #667eea;
+        background: #f0f4ff;
+      }
+
+      .answer-option.correct {
+        border-color: #28a745;
+        background: #d4edda;
+        color: #155724;
+      }
+
+      .answer-option.incorrect {
+        border-color: #dc3545;
+        background: #f8d7da;
+        color: #721c24;
+      }
+      /* Quiz Controls */
+
+      .quiz-controls {
+        text-align: center;
+        margin-top: 2rem;
+      }
+
+      .btn-primary {
+        background: linear-gradient(135deg, #667eea, #764ba2);
+        color: white;
+      }
+
+      .btn-secondary {
+        background: #6c757d;
+        color: white;
+      }
+
+      .btn-success {
+        background: #28a745;
+        color: white;
+      }
+
+      .btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+      }
+      /* Results Styles */
+
+      .quiz-results {
+        text-align: center;
+        padding: 2rem;
+        background: #f8f9fa;
+        border-radius: 15px;
+        margin-top: 2rem;
+      }
+
+      .quiz-results h3 {
+        font-size: 2rem;
+        color: #667eea;
+        margin-bottom: 1rem;
+      }
+
+      .results-display {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 1rem;
+      }
+
+      .score-circle {
+        width: 120px;
+        height: 120px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, #667eea, #764ba2);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-weight: bold;
+        margin-bottom: 1rem;
+      }
+
+      .score-number {
+        font-size: 2rem;
+      }
+
+      .score-total {
+        font-size: 1rem;
+      }
+
+      .results-message {
+        font-size: 1.2rem;
+        font-weight: 600;
+        color: #333;
+      }
+      /* Footer Styles */
+
+      .footer {
+        background: rgba(0, 0, 0, 0.8);
+        color: white;
+        padding: 3rem 0 1rem;
+        margin-top: 4rem;
+      }
+
+      .footer-content {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 2rem;
+        margin-bottom: 2rem;
+      }
+
+      .footer-section h3,
+      .footer-section h4 {
+        margin-bottom: 1rem;
+        color: #667eea;
+      }
+
+      .footer-section ul {
+        list-style: none;
+      }
+
+      .footer-section ul li {
+        margin-bottom: 0.5rem;
+      }
+
+      .footer-section a {
+        color: #ccc;
+        text-decoration: none;
+        transition: color 0.3s;
+      }
+
+      .footer-section a:hover {
+        color: #667eea;
+      }
+
+      .footer-bottom {
+        text-align: center;
+        padding-top: 2rem;
+        border-top: 1px solid #444;
+        color: #ccc;
+      }
+      /* Responsive Design */
+
+      @media (max-width: 768px) {
+        .hamburger {
+          display: flex;
+        }
+        .nav-menu {
+          display: none;
+        }
+        .module-detail-header h1 {
+          font-size: 2rem;
+        }
+        .quiz-container {
+          padding: 1rem;
+        }
+        .progress-bar {
+          width: 200px;
+        }
+        .answer-options {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+      <div class="nav-container">
+        <div class="nav-logo">
+          <span class="logo-icon">🎓</span>
+          <span class="logo-text">KidLearn</span>
+        </div>
+
+        <ul class="nav-menu">
+          <li class="nav-item">
+            <a href="index.html" class="nav-link">Home</a>
+          </li>
+          <li class="nav-item">
+            <a href="modules.html" class="nav-link">Learning</a>
+          </li>
+          <li class="nav-item">
+            <a href="dashboard.html" class="nav-link">Parent Dashboard</a>
+          </li>
+        </ul>
+
+        <div class="hamburger">
+          <span class="bar"></span>
+          <span class="bar"></span>
+          <span class="bar"></span>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Module Header -->
+    <section class="module-detail-header">
+      <div class="container">
+        <div class="back-button">
+          <a href="modules.html" class="btn btn-back">← Back to Modules</a>
+        </div>
+        <h1>🎉 Fun Quiz</h1>
+        <p>
+          Test what you've learned! Answer questions about letters, numbers,
+          shapes, colors, and animals.
+        </p>
+      </div>
+    </section>
+
+    <!-- Quiz Area -->
+    <section class="activity-section">
+      <div class="container">
+        <div class="quiz-container">
+          <div class="quiz-header">
+            <h2>Learning Quiz</h2>
+            <div class="quiz-progress">
+              <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+              </div>
+              <span class="progress-text" id="progressText"
+                >Question 1 of 10</span
+              >
+            </div>
+          </div>
+
+          <!-- Quiz Question -->
+          <div class="quiz-question-container" id="quizQuestionContainer">
+            <div class="question-display" id="questionDisplay">
+              <h3>Ready to start your quiz adventure? 🚀</h3>
+              <p>Click the button below to begin!</p>
+            </div>
+
+            <div class="answer-options" id="answerOptions">
+              <!-- Answer options will be displayed here -->
+            </div>
+          </div>
+
+          <!-- Quiz Controls -->
+          <div class="quiz-controls">
+            <button class="btn btn-secondary" id="startQuizBtn">
+              🚀 Start Quiz
+            </button>
+            <button
+              class="btn btn-primary"
+              id="nextQuestionBtn"
+              style="display: none"
+            >
+              Next Question →
+            </button>
+            <button
+              class="btn btn-success"
+              id="restartQuizBtn"
+              style="display: none"
+            >
+              🔄 Try Again
+            </button>
+          </div>
+
+          <!-- Quiz Results -->
+          <div class="quiz-results" id="quizResults" style="display: none">
+            <h3>🎊 Quiz Complete!</h3>
+            <div class="results-display">
+              <div class="score-circle">
+                <span class="score-number" id="finalScore">0</span>
+                <span class="score-total">/ 10</span>
+              </div>
+              <div class="results-message" id="resultsMessage"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-content">
+          <div class="footer-section">
+            <h3>KidLearn</h3>
+            <p>Making learning fun for kindergarten children worldwide</p>
+          </div>
+          <div class="footer-section">
+            <h4>Quick Links</h4>
+            <ul>
+              <li><a href="index.html">Home</a></li>
+              <li><a href="modules.html">Learning Modules</a></li>
+              <li><a href="dashboard.html">Parent Dashboard</a></li>
+            </ul>
+          </div>
+          <div class="footer-section">
+            <h4>Contact & Feedback</h4>
+            <p>📧 mitchelmolokwu48@gmail.com</p>
+            <p>📞 +2347088730655 KID-LEARN</p>
+            <p>💬 We'd love to hear from you!</p>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p>&copy; 2025 KidLearn. Made with ❤️ for little learners.</p>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      // Quiz questions database
+      const quizQuestions = [
+        {
+          question: "What letter comes after 'A'? 🔤",
+          options: ["B", "C", "D", "Z"],
+          correct: 0,
+          emoji: "📝",
+        },
+        {
+          question: "How many fingers do you have on one hand? ✋",
+          options: ["3", "4", "5", "6"],
+          correct: 2,
+          emoji: "🖐️",
+        },
+        {
+          question: "What shape has 3 sides? 📐",
+          options: ["Circle", "Square", "Triangle", "Rectangle"],
+          correct: 2,
+          emoji: "🔺",
+        },
+        {
+          question: "What color do you get when you mix red and yellow? 🎨",
+          options: ["Purple", "Green", "Orange", "Blue"],
+          correct: 2,
+          emoji: "🌈",
+        },
+        {
+          question: "Which animal says 'Moo'? 🐄",
+          options: ["Dog", "Cat", "Cow", "Pig"],
+          correct: 2,
+          emoji: "🐮",
+        },
+        {
+          question: "What comes after the number 7? 🔢",
+          options: ["6", "8", "9", "10"],
+          correct: 1,
+          emoji: "🔢",
+        },
+        {
+          question: "How many wheels does a bicycle have? 🚲",
+          options: ["1", "2", "3", "4"],
+          correct: 1,
+          emoji: "🚴",
+        },
+        {
+          question: "What do bees make? 🐝",
+          options: ["Milk", "Honey", "Eggs", "Cheese"],
+          correct: 1,
+          emoji: "🍯",
+        },
+        {
+          question: "Which season comes after winter? ❄️",
+          options: ["Summer", "Fall", "Spring", "Winter"],
+          correct: 2,
+          emoji: "🌸",
+        },
+        {
+          question: "What do you use to brush your teeth? 🦷",
+          options: ["Fork", "Spoon", "Toothbrush", "Comb"],
+          correct: 2,
+          emoji: "🪥",
+        },
+      ];
+
+      // Quiz state
+      let currentQuestion = 0;
+      let score = 0;
+      let selectedAnswer = null;
+      let quizStarted = false;
+
+      // DOM elements
+      const startQuizBtn = document.getElementById("startQuizBtn");
+      const nextQuestionBtn = document.getElementById("nextQuestionBtn");
+      const restartQuizBtn = document.getElementById("restartQuizBtn");
+      const questionDisplay = document.getElementById("questionDisplay");
+      const answerOptions = document.getElementById("answerOptions");
+      const progressFill = document.getElementById("progressFill");
+      const progressText = document.getElementById("progressText");
+      const quizResults = document.getElementById("quizResults");
+      const finalScore = document.getElementById("finalScore");
+      const resultsMessage = document.getElementById("resultsMessage");
+
+      // Initialize quiz
+      function initializeQuiz() {
+        startQuizBtn.addEventListener("click", startQuiz);
+        nextQuestionBtn.addEventListener("click", nextQuestion);
+        restartQuizBtn.addEventListener("click", restartQuiz);
+      }
+
+      // Start quiz
+      function startQuiz() {
+        quizStarted = true;
+        currentQuestion = 0;
+        score = 0;
+        selectedAnswer = null;
+
+        startQuizBtn.style.display = "none";
+        quizResults.style.display = "none";
+        restartQuizBtn.style.display = "none";
+
+        displayQuestion();
+      }
+
+      // Display current question
+      function displayQuestion() {
+        const question = quizQuestions[currentQuestion];
+
+        questionDisplay.innerHTML = `
+          <h3>${question.emoji} ${question.question}</h3>
+        `;
+
+        // Create answer options
+        answerOptions.innerHTML = "";
+        question.options.forEach((option, index) => {
+          const optionElement = document.createElement("div");
+          optionElement.className = "answer-option";
+          optionElement.textContent = option;
+          optionElement.addEventListener("click", () => selectAnswer(index));
+          answerOptions.appendChild(optionElement);
+        });
+
+        // Update progress
+        const progress = ((currentQuestion + 1) / quizQuestions.length) * 100;
+        progressFill.style.width = `${progress}%`;
+        progressText.textContent = `Question ${currentQuestion + 1} of ${
+          quizQuestions.length
+        }`;
+
+        selectedAnswer = null;
+        nextQuestionBtn.style.display = "none";
+      }
+
+      // Select answer
+      function selectAnswer(answerIndex) {
+        if (selectedAnswer !== null) return; // Prevent multiple selections
+
+        selectedAnswer = answerIndex;
+        const question = quizQuestions[currentQuestion];
+        const options = document.querySelectorAll(".answer-option");
+
+        // Show correct/incorrect answers
+        options.forEach((option, index) => {
+          if (index === question.correct) {
+            option.classList.add("correct");
+          } else if (index === selectedAnswer && index !== question.correct) {
+            option.classList.add("incorrect");
+          }
+          option.style.pointerEvents = "none"; // Disable further clicks
+        });
+
+        // Update score
+        if (selectedAnswer === question.correct) {
+          score++;
+        }
+
+        // Show next button or finish quiz
+        if (currentQuestion < quizQuestions.length - 1) {
+          nextQuestionBtn.style.display = "inline-block";
+        } else {
+          setTimeout(showResults, 1500);
+        }
+      }
+
+      // Next question
+      function nextQuestion() {
+        currentQuestion++;
+        displayQuestion();
+      }
+
+      // Show results
+      function showResults() {
+        questionDisplay.innerHTML =
+          "<h3>🎊 Great job completing the quiz!</h3>";
+        answerOptions.innerHTML = "";
+        nextQuestionBtn.style.display = "none";
+
+        finalScore.textContent = score;
+
+        let message = "";
+        const percentage = (score / quizQuestions.length) * 100;
+
+        if (percentage >= 90) {
+          message = "🌟 Amazing! You're a superstar learner!";
+        } else if (percentage >= 70) {
+          message = "🎉 Great job! You're doing wonderful!";
+        } else if (percentage >= 50) {
+          message = "👍 Good work! Keep practicing!";
+        } else {
+          message = "💪 Nice try! Practice makes perfect!";
+        }
+
+        resultsMessage.textContent = message;
+        quizResults.style.display = "block";
+        restartQuizBtn.style.display = "inline-block";
+      }
+
+      // Restart quiz
+      function restartQuiz() {
+        currentQuestion = 0;
+        score = 0;
+        selectedAnswer = null;
+
+        quizResults.style.display = "none";
+        restartQuizBtn.style.display = "none";
+
+        progressFill.style.width = "0%";
+        progressText.textContent = "Question 1 of 10";
+
+        questionDisplay.innerHTML = `
+          <h3>Ready to start your quiz adventure? 🚀</h3>
+          <p>Click the button below to begin!</p>
+        `;
+        answerOptions.innerHTML = "";
+        startQuizBtn.style.display = "inline-block";
+      }
+
+      // Initialize when page loads
+      document.addEventListener("DOMContentLoaded", initializeQuiz);
+    </script>
+  </body>
+</html>
